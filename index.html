@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ಖಾತೆ ವಹಿ">
+<title>ಕಿ.ಪ.ಬೆ.ಸ.ಸಂಘ - ಸದಸ್ಯರ ಖಾತೆ</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Kannada","Nirmala UI",Tunga,sans-serif;margin:0;background:#f3f5f9;color:#1c2330}
+header{background:#1f4e79;color:#fff;padding:12px 16px;text-align:center}
+header h1{margin:0;font-size:18px} header small{opacity:.85}
+.wrap{padding:12px;max-width:1500px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;background:#fff;padding:10px;border-radius:8px}
+button,.btn{background:#1f4e79;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}
+button.alt{background:#5b6b7f} button.red{background:#b3261e}
+input,select{font:inherit;padding:6px 8px;border:1px solid #b8c0cc;border-radius:6px}
+.tablebox{overflow:auto;max-height:72vh;background:#fff;border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1100px}
+th,td{border:1px solid #d5dbe4;padding:3px 5px;text-align:right;white-space:nowrap}
+th{background:#e8eef6;position:sticky;top:0;z-index:1;text-align:center}
+td.l{text-align:left} td input{width:96px;text-align:right;border:1px solid transparent;background:transparent}
+td input:focus{border-color:#1f4e79;background:#fff}
+td input.ro{color:#555}
+tfoot td{font-weight:bold;background:#f1f5fa;position:sticky;bottom:0}
+#login{max-width:340px;margin:80px auto;background:#fff;padding:24px;border-radius:10px;box-shadow:0 2px 10px #0002}
+#login input{width:100%;margin:6px 0 12px}
+.hide{display:none!important}
+dialog{border:0;border-radius:10px;padding:18px;max-width:520px;width:92%}
+dialog input,dialog textarea{width:100%;margin:4px 0 10px;font:inherit;padding:6px}
+.msg{color:#b3261e;min-height:20px}
+@media(max-width:700px){
+ .wrap{padding:6px}.bar button,.bar input,.bar select{flex:1 1 45%}
+ table{min-width:0;display:block}thead,tfoot{display:none}tbody,tr{display:block}
+ .tablebox{max-height:none;background:transparent}
+ tr{background:#fff;border:1px solid #b8c0cc;border-radius:8px;margin:8px 0;padding:6px}
+ td{display:flex;justify-content:space-between;align-items:center;border:0;padding:4px 6px;text-align:left}
+ td::before{content:attr(data-label);font-weight:bold;color:#1f4e79}
+ td input{width:55%;font-size:16px;border:1px solid #b8c0cc;background:#fff}
+ td.l{font-weight:bold}
+}
+@media print{header,.bar,.noprint{display:none!important}.tablebox{max-height:none;overflow:visible}td input{width:auto;border:0}body{background:#fff}}
+
+body{padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+@media(max-width:700px){input,select,textarea{font-size:16px!important}button,.btn{min-height:42px}}
+#instBar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#163a5a;color:#fff;border-radius:10px;padding:10px 12px;display:none;gap:10px;align-items:center;justify-content:space-between;z-index:50;box-shadow:0 2px 10px #0004;font-size:14px}
+#instBar button{background:#fff;color:#163a5a;font-weight:700;padding:8px 12px;min-height:0}
+#instBar .x{background:none;color:#fff;padding:6px 8px}
+.subc{border:1px solid #b8c0cc;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px}
+.subc b{font-size:16px}.subc .row{display:flex;gap:8px;margin-top:8px}.subc .row button{flex:1}
+td input.dt{width:140px}
+@media(min-width:701px){table{min-width:1260px}}
+@media(max-width:700px){td input.dt{width:55%}}
+.fdr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fdr button{flex:1;min-width:80px;padding:6px}
+.fdg{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+</style>
+</head>
+<body>
+<header>
+<h1>ಹು.ತಾ.ಪ್ರಾ.ಶಾ.ಶಿ/ಕಿ.ಪ.ಬೆ.ಸ.ಸಂಘ, ಬಾಕಳೆಗಲ್ಲಿ, ಹುಬ್ಬಳ್ಳಿ</h1>
+<small>ಸದಸ್ಯರ ಮಾಸಿಕ ಖಾತೆ ವಹಿ</small>
+</header>
+
+<!-- ಲಾಗಿನ್ -->
+<div id="login">
+  <h3 id="loginTitle">ಲಾಗಿನ್</h3>
+  <label>ಯೂಸರ್ ಐಡಿ</label><input id="uid" autocomplete="username">
+  <label>ಪಾಸ್‌ವರ್ಡ್</label><input id="pwd" type="password" autocomplete="current-password">
+  <div id="pwd2box" class="hide"><label>ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೊಮ್ಮೆ</label><input id="pwd2" type="password"></div>
+  <button id="loginBtn" style="width:100%">ಒಳಗೆ ಹೋಗಿ</button>
+  <div class="msg" id="lmsg"></div>
+</div>
+
+<!-- ಮುಖ್ಯ ಪುಟ -->
+<div class="wrap hide" id="app">
+  <div class="bar noprint">
+    <label>ತಿಂಗಳು:</label><input type="month" id="month">
+    <label>ವಾರ್ಷಿಕ ಬಡ್ಡಿ %:</label><input type="number" id="rate" step="0.01" min="0" style="width:75px">
+    <input id="search" placeholder="ಹೆಸರು / ಸಂಖ್ಯೆ ಹುಡುಕಿ" style="width:180px">
+    <button id="addMember">+ ಸದಸ್ಯ ಸೇರಿಸಿ</button>
+    <button class="alt" id="importMem">ಸದಸ್ಯರ ಪಟ್ಟಿ ಆಮದು</button>
+    <button class="alt" id="exportCsv">Excel/CSV ಗೆ ರಫ್ತು</button>
+    <button class="alt" onclick="window.print()">ಪ್ರಿಂಟ್</button>
+    <button class="alt" id="backup">ಬ್ಯಾಕಪ್</button>
+    <button class="alt" id="restore">ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪನೆ</button>
+    <button id="sheetPull">⬇ Google Sheet ನಿಂದ ತರಿಸಿ</button>
+    <button id="sheetPush">⬆ Google Sheet ಗೆ ಕಳಿಸಿ</button>
+    <button id="fdBtn">💰 ಎಫ್‌ಡಿ (FD)</button>
+    <button id="subBtn">📥 ಸದಸ್ಯರ ಕಂತು ಸಲ್ಲಿಕೆಗಳು</button>
+    <button class="alt" id="sheetCfg">Sheet ಸೆಟ್ಟಿಂಗ್</button>
+    <button class="alt" id="chpwd">ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ</button>
+    <button class="red" id="logout">ಲಾಗ್‌ಔಟ್</button>
+    <input type="file" id="fileIn" class="hide">
+  </div>
+  <div id="title" style="text-align:center;font-weight:bold;margin:6px 0"></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>ಕ್ರ.ಸಂ</th><th>ಸದಸ್ಯರ ಸಂಖ್ಯೆ</th><th>ಸದಸ್ಯರ ಹೆಸರು</th><th>ಒಟ್ಟು ಸಾಲ</th>
+        <th>ಈ ತಿಂಗಳ ಸಾಲದ ಕಂತು</th><th>ಪಾವತಿ ದಿನಾಂಕ</th><th>ಬಡ್ಡಿ</th><th>ಅಸಲು</th><th>ಶೇರು</th>
+        <th>ಉಳಿದ ಒಟ್ಟು ಸಾಲ</th><th>ಒಟ್ಟು ಶೇರು</th><th class="noprint">-</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+      <tfoot><tr id="tf"></tr></tfoot>
+    </table>
+  </div>
+  <p class="noprint" style="font-size:13px;color:#555">
+    ಸೂತ್ರ: ಕಂತು ಬರೆದರೆ ಬಡ್ಡಿ = ಒಟ್ಟು ಸಾಲ × ವಾರ್ಷಿಕ ದರ ÷ 12 ÷ 100 (ಫಿಕ್ಸ್) ಮತ್ತು ಶೇರು = 5000 ತಾನಾಗಿ ಬರುತ್ತದೆ &nbsp;|&nbsp; ಅಸಲು = ಕಂತು − ಬಡ್ಡಿ − ಶೇರು &nbsp;|&nbsp; ಶೇರನ್ನು ಬೇಕಾದರೆ ಕೈಯಾರೆ ಬದಲಿಸಬಹುದು (ಹಳದಿ ಬಣ್ಣ; ಖಾಲಿ ಮಾಡಿದರೆ ಮತ್ತೆ 5000) &nbsp;|&nbsp; ಉಳಿದ ಸಾಲ = ಒಟ್ಟು ಸಾಲ − ಅಸಲು &nbsp;|&nbsp; ಒಟ್ಟು ಶೇರು = ಹಿಂದಿನ ಒಟ್ಟು ಶೇರು + ಈ ತಿಂಗಳ ಶೇರು.
+    ಹಿಂದಿನ ತಿಂಗಳ "ಉಳಿದ ಸಾಲ" ಮತ್ತು "ಒಟ್ಟು ಶೇರು" ಮುಂದಿನ ತಿಂಗಳಿಗೆ ತಾನಾಗಿ ಬರುತ್ತದೆ. ಡೇಟಾ ಈ ಕಂಪ್ಯೂಟರ್‌ನ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ — ನಿಯಮಿತವಾಗಿ "ಬ್ಯಾಕಪ್" ಮಾಡಿ.
+  </p>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sangha_data_v1', AUTH='sangha_auth_v1', SESSION='sangha_sess';
+let DB=JSON.parse(localStorage.getItem(KEY)||'{"members":[],"rec":{}}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+if(DB.rate===undefined)DB.rate=8;
+if(DB.fdRate===undefined)DB.fdRate=7;DB.fds=DB.fds||[];
+const num=v=>{v=parseFloat(v);return isNaN(v)?0:v};
+const SHARE_DEFAULT=5000; // ತಿಂಗಳ ಶೇರು (ಸ್ವಯಂ)
+const fmt=v=>(Math.round(v*100)/100).toString();
+
+async function sha(s){
+  if(window.crypto&&crypto.subtle){
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'x'+h;
+}
+
+/* ---------- ಲಾಗಿನ್ ---------- */
+let auth=JSON.parse(localStorage.getItem(AUTH)||'null');
+function initLogin(){
+  if(!auth){$('loginTitle').textContent='ಮೊದಲ ಬಾರಿ: ಯೂಸರ್ ಐಡಿ/ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ';$('pwd2box').classList.remove('hide');$('loginBtn').textContent='ರಚಿಸಿ';}
+  if(sessionStorage.getItem(SESSION)==='1'&&auth) showApp();
+}
+$('loginBtn').onclick=async()=>{
+  const u=$('uid').value.trim(),p=$('pwd').value;
+  if(!u||!p){$('lmsg').textContent='ಯೂಸರ್ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ';return;}
+  if(!auth){
+    if(p.length<6){$('lmsg').textContent='ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರ ಇರಬೇಕು';return;}
+    if(p!==$('pwd2').value){$('lmsg').textContent='ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದುತ್ತಿಲ್ಲ';return;}
+    auth={u:await sha(u),p:await sha(u+':'+p)};
+    localStorage.setItem(AUTH,JSON.stringify(auth));
+  } else if(auth.u!==await sha(u)||auth.p!==await sha(u+':'+p)){
+    $('lmsg').textContent='ಯೂಸರ್ ಐಡಿ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪು';return;
+  }
+  sessionStorage.setItem(SESSION,'1');showApp();
+};
+['uid','pwd','pwd2'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()}));
+$('logout').onclick=()=>{sessionStorage.removeItem(SESSION);location.reload()};
+
+function showApp(){
+  $('login').classList.add('hide');$('app').classList.remove('hide');
+  if(!$('month').value){const d=new Date();$('month').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+  render();
+}
+
+/* ---------- ಲೆಕ್ಕ ---------- */
+function prevKey(m){let[y,mo]=m.split('-').map(Number);mo--;if(mo<1){mo=12;y--;}return y+'-'+String(mo).padStart(2,'0');}
+function getRec(m,mem){
+  DB.rec[m]=DB.rec[m]||{};
+  let r=DB.rec[m][mem.no];
+  if(!r){
+    const p=(DB.rec[prevKey(m)]||{})[mem.no];
+    r={loan:p?p.remaining:num(mem.openLoan),kantu:0,interest:0,principal:0,share:0,
+       baseShare:p?p.totalShare:num(mem.openShare)};
+    calc(r);DB.rec[m][mem.no]=r;
+  }
+  return r;
+}
+function calc(r){
+  const k=num(r.kantu);
+  // ಬಡ್ಡಿ ಫಿಕ್ಸ್: ಒಟ್ಟು ಸಾಲ × ವಾರ್ಷಿಕ ದರ ÷ 1200 (ಕಂತಿಗಿಂತ ಹೆಚ್ಚಾಗದಂತೆ)
+  const full=Math.round(num(r.loan)*(num(DB.rate)||0)/1200);
+  r.interest=k>0?Math.min(k,full):0;
+  // ಶೇರು: ಕೈಯಾರೆ ಬದಲಿಸದಿದ್ದರೆ 5000 (ಕಂತಿನಲ್ಲಿ ಉಳಿದಷ್ಟು ಮೀರದಂತೆ)
+  if(!r.manualShare)r.share=k>0?Math.max(0,Math.min(SHARE_DEFAULT,k-r.interest)):0;
+  // ಅಸಲು = ಕಂತು − ಬಡ್ಡಿ − ಶೇರು
+  r.principal=Math.max(0,k-r.interest-num(r.share));
+  r.remaining=num(r.loan)-r.principal;
+  r.totalShare=num(r.baseShare)+num(r.share);
+}
+
+// ಒಂದು ತಿಂಗಳು ಬದಲಾದರೆ ಆ ಸದಸ್ಯರ ನಂತರದ ಎಲ್ಲ ತಿಂಗಳುಗಳನ್ನು ಸರಪಳಿಯಾಗಿ ಮರುಲೆಕ್ಕ ಮಾಡು
+function markDirty(m){DB.dirty=DB.dirty||[];if(!DB.dirty.includes(m))DB.dirty.push(m);}
+function cascade(no,m){
+  let prev=DB.rec[m][no];markDirty(m);
+  Object.keys(DB.rec).filter(k=>k>m&&DB.rec[k][no]).sort().forEach(k=>{
+    const r=DB.rec[k][no];
+    r.loan=prev.remaining;r.baseShare=prev.totalShare;calc(r);
+    prev=r;markDirty(k);
+  });
+}
+
+/* ---------- ಪ್ರದರ್ಶನ ---------- */
+function render(){
+  const m=$('month').value;if(!m)return;
+  if(document.activeElement!==$('rate'))$('rate').value=DB.rate;
+  const q=$('search').value.trim().toLowerCase();
+  const ml=['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+  const [y,mo]=m.split('-');
+  $('title').textContent='ತಿಂಗಳು: '+ml[+mo-1]+' '+y+'  |  ಸದಸ್ಯರ ಸಂಖ್ಯೆ: '+DB.members.length;
+  let h='',i=0;
+  DB.members.forEach(mem=>{
+    i++;
+    if(q&&!(mem.name.toLowerCase().includes(q)||String(mem.no).toLowerCase().includes(q)))return;
+    const r=getRec(m,mem);
+    const inp=(f,ro)=>`<input data-no="${mem.no}" data-f="${f}" value="${fmt(r[f])}" ${ro?'readonly class="ro" tabindex="-1"':''} ${f==='share'&&r.manualShare?'style="background:#fff3c4"':''} inputmode="decimal">`;
+    h+=`<tr><td data-label="ಕ್ರ.ಸಂ">${i}</td><td data-label="ಸದಸ್ಯರ ಸಂಖ್ಯೆ">${mem.no}</td><td class="l" data-label="ಹೆಸರು">${mem.name}</td>
+    <td data-label="ಒಟ್ಟು ಸಾಲ">${inp('loan')}</td><td data-label="ಸಾಲದ ಕಂತು">${inp('kantu')}</td><td data-label="ಪಾವತಿ ದಿನಾಂಕ"><input type="date" class="dt" data-no="${mem.no}" data-f="date" value="${esc(r.date||'')}"></td><td data-label="ಬಡ್ಡಿ">${inp('interest',1)}</td><td data-label="ಅಸಲು">${inp('principal',1)}</td>
+    <td data-label="ಶೇರು">${inp('share')}</td><td data-label="ಉಳಿದ ಒಟ್ಟು ಸಾಲ">${inp('remaining',1)}</td><td data-label="ಒಟ್ಟು ಶೇರು">${inp('totalShare')}</td>
+    <td class="noprint"><button class="alt" data-del="${mem.no}" style="padding:2px 6px">✕</button></td></tr>`;
+  });
+  $('tb').innerHTML=h;save();totals();
+}
+function totals(){
+  const m=$('month').value,t={loan:0,kantu:0,interest:0,principal:0,share:0,remaining:0,totalShare:0};
+  DB.members.forEach(mem=>{const r=(DB.rec[m]||{})[mem.no];if(r)for(const k in t)t[k]+=num(r[k]);});
+  $('tf').innerHTML=`<td></td><td></td><td class="l">ಒಟ್ಟು</td><td>${fmt(t.loan)}</td><td>${fmt(t.kantu)}</td><td></td><td>${fmt(t.interest)}</td><td>${fmt(t.principal)}</td><td>${fmt(t.share)}</td><td>${fmt(t.remaining)}</td><td>${fmt(t.totalShare)}</td><td class="noprint"></td>`;
+}
+$('tb').addEventListener('input',e=>{
+  const el=e.target,no=el.dataset.no;if(!no)return;
+  const m=$('month').value,r=DB.rec[m][no];
+  const f0=el.dataset.f;
+  if(f0==='date'){r.date=el.value;markDirty(m);save();return;}
+  if(f0==='share'){r.manualShare=el.value.trim()!=='';if(r.manualShare)r.share=num(el.value);el.style.background=r.manualShare?'#fff3c4':'';}
+  else if(f0==='totalShare'){r.baseShare=num(el.value)-num(r.share);}
+  else r[f0]=num(el.value);
+  calc(r);cascade(no,m);
+  const tr=el.closest('tr');
+  ['interest','principal','share','remaining','totalShare'].forEach(f=>{const x=tr.querySelector(`[data-f="${f}"]`);if(x!==el)x.value=fmt(r[f]);});
+  if(f0==='kantu'&&num(r.kantu)>0&&!r.date){r.date=todayStr();const dx=tr.querySelector('[data-f="date"]');if(dx)dx.value=r.date;}
+  save();totals();
+});
+$('tb').addEventListener('click',e=>{
+  const no=e.target.dataset.del;if(!no)return;
+  if(confirm('ಸದಸ್ಯ '+no+' ಅವರನ್ನು ಅಳಿಸಬೇಕೆ? (ಎಲ್ಲ ತಿಂಗಳ ದಾಖಲೆ ಅಳಿಯುತ್ತದೆ)')){
+    DB.members=DB.members.filter(x=>String(x.no)!==no);
+    for(const k in DB.rec)delete DB.rec[k][no];render();
+  }
+});
+$('month').onchange=render;$('search').oninput=render;
+// ಶೇರು ಖಾಲಿ ಮಾಡಿ ಹೊರಬಂದರೆ ಸ್ವಯಂ ಶೇರು (5000) ತೋರಿಸು
+$('tb').addEventListener('change',e=>{
+  const el=e.target;if(el.dataset.f!=='share'&&el.dataset.f!=='totalShare')return;
+  const r=DB.rec[$('month').value][el.dataset.no];el.value=fmt(r[el.dataset.f]);
+});
+// ಬಡ್ಡಿ ದರ ಬದಲಾದರೆ ಈ ತಿಂಗಳ ಬಡ್ಡಿ ಮರುಲೆಕ್ಕ
+$('rate').onchange=()=>{
+  DB.rate=num($('rate').value);
+  const m=$('month').value;
+  DB.members.forEach(mem=>{const r=(DB.rec[m]||{})[mem.no];if(r)calc(r);});
+  render();
+};
+
+/* ---------- ಸದಸ್ಯರು ---------- */
+const dlg=$('dlg');
+function openDlg(html){$('dlgBody').innerHTML=html;dlg.showModal();}
+$('addMember').onclick=()=>{
+  openDlg(`<h3>ಹೊಸ ಸದಸ್ಯ</h3>
+  ಸದಸ್ಯರ ಸಂಖ್ಯೆ<input id="n_no"> ಹೆಸರು<input id="n_name">
+  ಆರಂಭಿಕ ಸಾಲ (ಇದ್ದರೆ)<input id="n_loan" value="0"> ಆರಂಭಿಕ ಒಟ್ಟು ಶೇರು<input id="n_share" value="0">
+  <button id="n_ok">ಸೇರಿಸಿ</button> <button class="alt" onclick="dlg.close()">ರದ್ದು</button>`);
+  $('n_ok').onclick=()=>{
+    const no=$('n_no').value.trim(),name=$('n_name').value.trim();
+    if(!no||!name)return alert('ಸಂಖ್ಯೆ ಮತ್ತು ಹೆಸರು ಬೇಕು');
+    if(DB.members.some(x=>String(x.no)===no))return alert('ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಇದೆ');
+    DB.members.push({no,name,openLoan:num($('n_loan').value),openShare:num($('n_share').value)});
+    dlg.close();render();
+  };
+};
+$('importMem').onclick=()=>{
+  openDlg(`<h3>ಸದಸ್ಯರ ಪಟ್ಟಿ ಆಮದು</h3>
+  <p style="font-size:13px">Excel ನಿಂದ ಈ ಕಾಲಮ್‌ಗಳನ್ನು ನಕಲಿಸಿ ಇಲ್ಲಿ ಅಂಟಿಸಿ (ಒಂದು ಸಾಲಿಗೆ ಒಬ್ಬ ಸದಸ್ಯ):<br>
+  <b>ಸಂಖ್ಯೆ, ಹೆಸರು, ಆರಂಭಿಕ ಸಾಲ, ಆರಂಭಿಕ ಶೇರು</b> (ಕೊನೆಯ ಎರಡು ಐಚ್ಛಿಕ). Tab ಅಥವಾ ಅಲ್ಪವಿರಾಮ ಬಳಸಬಹುದು.</p>
+  <textarea id="imp" rows="10"></textarea>
+  <button id="imp_ok">ಆಮದು ಮಾಡಿ</button> <button class="alt" onclick="dlg.close()">ರದ್ದು</button>`);
+  $('imp_ok').onclick=()=>{
+    let add=0,upd=0;
+    $('imp').value.split(/\r?\n/).forEach(line=>{
+      const c=line.split(/\t|,/).map(s=>s.trim());
+      if(c.length<2||!c[0]||!c[1])return;
+      const ex=DB.members.find(x=>String(x.no)===c[0]);
+      if(ex){ex.name=c[1];if(c[2]!==undefined&&c[2]!=='')ex.openLoan=num(c[2]);if(c[3]!==undefined&&c[3]!=='')ex.openShare=num(c[3]);upd++;}
+      else{DB.members.push({no:c[0],name:c[1],openLoan:num(c[2]),openShare:num(c[3])});add++;}
+    });
+    dlg.close();render();alert('ಸೇರಿಸಿದ್ದು: '+add+', ಹೊಸ ಮಾಹಿತಿ: '+upd);
+  };
+};
+
+/* ---------- ರಫ್ತು / ಬ್ಯಾಕಪ್ ---------- */
+function download(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+}
+$('exportCsv').onclick=()=>{
+  const m=$('month').value;
+  const rows=[['ಕ್ರ.ಸಂ','ತಿಂಗಳು','ಸದಸ್ಯರ ಸಂಖ್ಯೆ','ಸದಸ್ಯರ ಹೆಸರು','ಒಟ್ಟು ಸಾಲ','ಈ ತಿಂಗಳ ಸಾಲದ ಕಂತು','ಪಾವತಿ ದಿನಾಂಕ','ಬಡ್ಡಿ','ಅಸಲು','ಶೇರು','ಉಳಿದ ಒಟ್ಟು ಸಾಲ','ಒಟ್ಟು ಶೇರು']];
+  DB.members.forEach((mem,i)=>{const r=getRec(m,mem);
+    rows.push([i+1,m,mem.no,mem.name,r.loan,r.kantu,r.date||'',r.interest,r.principal,r.share,r.remaining,r.totalShare]);});
+  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  download('sangha_'+m+'.csv',csv,'text/csv;charset=utf-8');
+};
+$('backup').onclick=()=>download('sangha_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({DB,auth}),'application/json');
+$('restore').onclick=()=>$('fileIn').click();
+$('fileIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{
+    try{const o=JSON.parse(rd.result);
+      if(!o.DB||!o.DB.members)throw 0;
+      if(!confirm('ಈಗಿರುವ ಎಲ್ಲ ಮಾಹಿತಿ ಬದಲಾಗುತ್ತದೆ. ಮುಂದುವರಿಯಬೇಕೆ?'))return;
+      DB=o.DB;if(DB.rate===undefined)DB.rate=8;if(DB.fdRate===undefined)DB.fdRate=7;DB.fds=DB.fds||[];save();render();alert('ಮರುಸ್ಥಾಪನೆ ಆಯಿತು');
+    }catch(x){alert('ಅಮಾನ್ಯ ಬ್ಯಾಕಪ್ ಫೈಲ್');}
+  };rd.readAsText(f);e.target.value='';
+};
+
+/* ---------- ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾವಣೆ ---------- */
+$('chpwd').onclick=()=>{
+  openDlg(`<h3>ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ</h3>
+  ಯೂಸರ್ ಐಡಿ<input id="c_u"> ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್<input id="c_o" type="password">
+  ಹೊಸ ಯೂಸರ್ ಐಡಿ<input id="c_nu"> ಹೊಸ ಪಾಸ್‌ವರ್ಡ್<input id="c_n" type="password">
+  <div class="msg" id="c_msg"></div>
+  <button id="c_ok">ಬದಲಿಸಿ</button> <button class="alt" onclick="dlg.close()">ರದ್ದು</button>`);
+  $('c_ok').onclick=async()=>{
+    const u=$('c_u').value.trim(),o=$('c_o').value,nu=$('c_nu').value.trim(),n=$('c_n').value;
+    if(auth.u!==await sha(u)||auth.p!==await sha(u+':'+o))return $('c_msg').textContent='ಹಳೆಯ ವಿವರ ತಪ್ಪು';
+    if(!nu||n.length<6)return $('c_msg').textContent='ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರ';
+    auth={u:await sha(nu),p:await sha(nu+':'+n)};localStorage.setItem(AUTH,JSON.stringify(auth));
+    dlg.close();alert('ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿತು');
+  };
+};
+
+/* ---------- Google Sheet ಸಂಪರ್ಕ ---------- */
+const CFG='sangha_cfg_v1';
+const DEFAULT_CFG={url:'https://script.google.com/macros/s/AKfycbxHKkV8aV3dSHKRNTqB2pl3_GyzBT6TVJjL-V4MBbn2cqgpiJKbrN8mj_7dFb2wJTnm/exec',key:'Psk@1984'};
+let cfg=JSON.parse(localStorage.getItem(CFG)||'null')||DEFAULT_CFG;
+$('sheetCfg').onclick=()=>{
+  openDlg(`<h3>Google Sheet ಸೆಟ್ಟಿಂಗ್</h3>
+  Web App URL (Apps Script ನಿಂದ)<input id="g_url" value="${cfg.url||''}" placeholder="https://script.google.com/macros/s/.../exec">
+  ಗುಪ್ತ ಕೀ (Code.gs ನ SECRET ಜೊತೆ ಒಂದೇ ಇರಬೇಕು)<input id="g_key" type="password" value="${cfg.key||''}">
+  <button id="g_ok">ಉಳಿಸಿ</button> <button class="alt" onclick="dlg.close()">ರದ್ದು</button>`);
+  $('g_ok').onclick=()=>{cfg={url:$('g_url').value.trim(),key:$('g_key').value};localStorage.setItem(CFG,JSON.stringify(cfg));dlg.close();};
+};
+async function api(body){
+  if(!cfg.url||!cfg.key){$('sheetCfg').click();throw new Error('ಮೊದಲು "Sheet ಸೆಟ್ಟಿಂಗ್" ತುಂಬಿ');}
+  let r;
+  if(body) r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:cfg.key})});
+  else r=await fetch(cfg.url+'?action=getAll&key='+encodeURIComponent(cfg.key));
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'ದೋಷ');
+  return j;
+}
+$('sheetPull').onclick=async()=>{
+  const b=$('sheetPull');b.disabled=true;
+  try{
+    const j=await api();
+    if(!j.members.length&&!confirm('Sheet ಖಾಲಿ ಇದೆ. ಹಾಗಿದ್ದರೂ ಇಲ್ಲಿನ ಮಾಹಿತಿ ಬದಲಿಸಬೇಕೆ?'))return;
+    if(DB.members.length&&!confirm('ಈ ಸಾಧನದ ಮಾಹಿತಿ Sheet ನ ಮಾಹಿತಿಯಿಂದ ಬದಲಾಗುತ್ತದೆ. ಮುಂದುವರಿಯಬೇಕೆ?'))return;
+    const nd={members:j.members.map(m=>({no:String(m.no),name:m.name,openLoan:num(m.openLoan),openShare:num(m.openShare)})),rec:{},rate:DB.rate,fdRate:DB.fdRate,
+      fds:j.fds?j.fds.map(f=>fixFd({id:f.id,no:String(f.no),amount:num(f.amount),start:f.start||'',rate:num(f.rate),term:num(f.term),closed:f.closed||'',note:f.note||'',rates:f.rates||''})):(DB.fds||[])};
+    j.records.forEach(x=>{
+      (nd.rec[x.month]=nd.rec[x.month]||{})[String(x.no)]={loan:num(x.loan),kantu:num(x.kantu),date:x.date||'',interest:num(x.interest),
+        principal:num(x.principal),share:num(x.share),remaining:num(x.remaining),totalShare:num(x.totalShare),
+        baseShare:num(x.totalShare)-num(x.share)};
+    });
+    nd.dirty=[];DB=nd;save();render();alert('Sheet ನಿಂದ ತರಿಸಲಾಯಿತು: ಸದಸ್ಯರು '+nd.members.length);
+  }catch(e){alert('ವಿಫಲ: '+e.message);}
+  finally{b.disabled=false;}
+};
+$('sheetPush').onclick=async()=>{
+  const m=$('month').value,b=$('sheetPush');
+  if(!m)return alert('ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ');
+  const months=[...new Set([m,...(DB.dirty||[])])].sort();
+  if(!confirm(months.join(', ')+' ತಿಂಗಳ ಮಾಹಿತಿಯನ್ನು Google Sheet ಗೆ ಕಳಿಸಬೇಕೆ?'))return;
+  b.disabled=true;
+  const done=[];
+  try{
+    for(const mm of months){
+      const records=DB.members.map(mem=>{const r=getRec(mm,mem);
+        return {month:mm,no:mem.no,name:mem.name,loan:r.loan,kantu:r.kantu,date:r.date||'',interest:r.interest,principal:r.principal,share:r.share,remaining:r.remaining,totalShare:r.totalShare};});
+      await api({action:'push',month:mm,members:DB.members,records,fds:(DB.fds||[]).map(f=>({...fixFd(f),rates:ratesToStr(f.rates)}))});
+      done.push(mm);
+    }
+    alert('Google Sheet ಗೆ ಕಳಿಸಲಾಯಿತು ✔ ('+done.length+' ತಿಂಗಳು)');
+  }catch(e){alert('ವಿಫಲ: '+e.message+(done.length?'\nಕಳಿಸಿದ್ದು: '+done.join(', '):''));}
+  finally{DB.dirty=(DB.dirty||[]).filter(x=>!done.includes(x));save();b.disabled=false;}
+};
+
+/* ---------- ಸದಸ್ಯರ ಕಂತು ಸಲ್ಲಿಕೆ ಅನುಮೋದನೆ ---------- */
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let SUBS=[];
+$('subBtn').onclick=async()=>{
+  openDlg('<h3>ಸದಸ್ಯರ ಕಂತು ಸಲ್ಲಿಕೆಗಳು</h3><p>ಕಾಯಿರಿ…</p>');
+  try{const j=await api({action:'subList'});SUBS=j.subs;showSubs();}
+  catch(e){$('dlgBody').innerHTML='<h3>ಸದಸ್ಯರ ಕಂತು ಸಲ್ಲಿಕೆಗಳು</h3><p class="msg">ವಿಫಲ: '+esc(e.message)+'</p><button class="alt" onclick="dlg.close()">ಮುಚ್ಚಿ</button>';}
+};
+function showSubs(){
+  let h='<h3>ಸದಸ್ಯರ ಕಂತು ಸಲ್ಲಿಕೆಗಳು — ಬಾಕಿ: '+SUBS.length+'</h3>';
+  if(!SUBS.length)h+='<p>ಬಾಕಿ ಇರುವ ಸಲ್ಲಿಕೆ ಇಲ್ಲ.</p>';
+  SUBS.forEach(s=>{
+    h+=`<div class="subc"><b>${esc(s.name)}</b> (ಸಂ. ${esc(s.no)})<br>ತಿಂಗಳು: ${esc(s.month)} &nbsp; ಮೊತ್ತ: <b>₹ ${esc(s.amount)}</b><br>
+    ಪಾವತಿ: ${esc(s.paidOn)} · ${esc(s.mode)}${s.ref?' · ರೆಫ್: '+esc(s.ref):''}${s.note?'<br>ಟಿಪ್ಪಣಿ: '+esc(s.note):''}<br><small>ಸಲ್ಲಿಸಿದ್ದು: ${esc(s.at)}</small>
+    <div class="row"><button data-ok="${esc(s.id)}">ಅನುಮೋದಿಸಿ</button><button class="red" data-no="${esc(s.id)}">ತಿರಸ್ಕರಿಸಿ</button></div></div>`;
+  });
+  h+='<p style="font-size:13px">ಅನುಮೋದಿಸಿದ ಕಂತು ಲೆಡ್ಜರ್‌ನ ಆ ತಿಂಗಳಲ್ಲಿ ತುಂಬುತ್ತದೆ. ಸದಸ್ಯರ ಖಾತೆಯ ಮಾಸಿಕ ವಿವರದಲ್ಲಿ ಬಡ್ಡಿ/ಅಸಲು ಕಾಣಲು "Google Sheet ಗೆ ಕಳಿಸಿ" ಒತ್ತಿ (ಬದಲಾದ ಎಲ್ಲ ತಿಂಗಳುಗಳೂ ಒಟ್ಟಿಗೆ ಹೋಗುತ್ತವೆ). <b>ಕಳಿಸುವ ಮೊದಲು "Sheet ನಿಂದ ತರಿಸಿ" ಒತ್ತಬೇಡಿ</b>, ಅನುಮೋದಿತ ಕಂತು ಅಳಿಯುತ್ತದೆ.</p>'+
+    '<button id="s_push">⬆ Google Sheet ಗೆ ಕಳಿಸಿ</button> <button class="alt" onclick="dlg.close()">ಮುಚ್ಚಿ</button>';
+  $('dlgBody').innerHTML=h;
+  $('s_push').onclick=()=>{dlg.close();$('sheetPush').click();};
+}
+$('dlgBody').addEventListener('click',e=>{
+  const ok=e.target.dataset.ok,no=e.target.dataset.no;
+  const s=SUBS.find(x=>x.id===(ok||no));if(!s)return;
+  decideSub(s,!!ok,e.target);
+});
+async function decideSub(s,approve,btn){
+  let reason='';
+  if(approve){
+    const mem=DB.members.find(x=>String(x.no)===String(s.no));
+    if(!mem)return alert('ಸದಸ್ಯ '+s.no+' ಈ ಲೆಡ್ಜರ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಮೊದಲು ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ ಅಥವಾ Sheet ನಿಂದ ತರಿಸಿ.');
+    const r=getRec(s.month,mem);
+    let msg=s.name+' — '+s.month+' ತಿಂಗಳ ಕಂತು ₹'+s.amount+' ಅನ್ನು ಲೆಡ್ಜರ್‌ಗೆ ಸೇರಿಸಬೇಕೆ?';
+    if(num(r.kantu)>0&&num(r.kantu)!==num(s.amount))msg+='\n\n⚠ ಈ ತಿಂಗಳಿಗೆ ಈಗಾಗಲೇ ಕಂತು ₹'+r.kantu+' ಇದೆ, ಅದು ಬದಲಾಗುತ್ತದೆ.';
+    if(Object.keys(DB.rec).some(k=>k>s.month&&DB.rec[k][mem.no]))msg+='\n\nℹ ನಂತರದ ತಿಂಗಳುಗಳ ಸಾಲ/ಶೇರು ತಾನಾಗಿ ಮರುಲೆಕ್ಕವಾಗುತ್ತದೆ.';
+    if(!confirm(msg))return;
+    r.kantu=num(s.amount);r.date=s.paidOn||todayStr();calc(r);cascade(mem.no,s.month);
+    $('month').value=s.month;save();render();
+  }else{
+    const x=prompt(s.name+' ಅವರ ಸಲ್ಲಿಕೆ ತಿರಸ್ಕರಿಸಲು ಕಾರಣ ಬರೆಯಿರಿ:');
+    if(x===null)return;reason=x.trim();
+    if(!reason)return alert('ಕಾರಣ ಬರೆಯಿರಿ');
+  }
+  btn.disabled=true;
+  try{
+    await api({action:'subDecide',id:s.id,decision:approve?'approve':'reject',reason});
+    SUBS=SUBS.filter(x=>x.id!==s.id);showSubs();
+  }catch(e){
+    btn.disabled=false;
+    alert((approve?'ಲೆಡ್ಜರ್‌ನಲ್ಲಿ ಸೇರಿಸಲಾಗಿದೆ, ಆದರೆ ':'')+'Sheet ನಲ್ಲಿ ಸ್ಥಿತಿ ಉಳಿಸಲು ವಿಫಲ: '+e.message+'\nಮತ್ತೆ ಅದೇ ಬಟನ್ ಒತ್ತಿ.');
+  }
+}
+
+/* ---------- ಸ್ಥಿರ ಠೇವಣಿ (FD) ---------- */
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function addMonths(ds,n){const[y,m,d]=ds.split('-').map(Number);const t=new Date(y,m-1+n,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d,last));return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+const dmy=s=>/^\d{4}-\d{2}-\d{2}/.test(s||'')?s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4):'—';
+const ML_=['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+const ymLabel=k=>ML_[+k.slice(5,7)-1]+' '+k.slice(0,4);
+// ದರ ಇತಿಹಾಸ: [{from:'yyyy-mm-dd', rate}] ; Sheet ನಲ್ಲಿ "yyyy-mm-dd:7;yyyy-mm-dd:7.5" ಪಠ್ಯ
+function strToRates(s,f){
+  const a=String(s||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const p=x.split(':');return{from:p[0],rate:num(p[1])};}).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.from));
+  return a.length?a.sort((x,y)=>x.from.localeCompare(y.from)):[{from:f.start,rate:num(f.rate)}];
+}
+const ratesToStr=a=>(a||[]).map(x=>x.from+':'+x.rate).join(';');
+function fixFd(f){
+  if(typeof f.rates==='string')f.rates=strToRates(f.rates,f);
+  else if(!Array.isArray(f.rates)||!f.rates.length)f.rates=[{from:f.start,rate:num(f.rate)}];
+  f.rates.sort((a,b)=>a.from.localeCompare(b.from));f.rates[0].from=f.start;
+  return f;
+}
+function rateAt(f,ds){let r=f.rates[0].rate;f.rates.forEach(x=>{if(x.from<=ds)r=x.rate;});return r;}
+// ಈ ತಿಂಗಳಿಂದ (ತಿಂಗಳ 1ನೇ ತಾರೀಖಿನಿಂದ) ಹೊಸ ದರ; ಹಿಂದಿನ ತಿಂಗಳುಗಳು ಹಳೆಯ ದರದಲ್ಲೇ
+function addRateChange(f,mm,rate){
+  fixFd(f);const from=mm+'-01';
+  if(from<=f.start)f.rates[0].rate=rate;
+  else{f.rates=f.rates.filter(x=>x.from!==from);f.rates.push({from,rate});}
+  fixFd(f);f.rate=rateAt(f,todayStr());
+}
+// ತಿಂಗಳವಾರು ಸರಳ ಬಡ್ಡಿ = ಮೊತ್ತ × ಆ ತಿಂಗಳ ದರ% × ದಿನಗಳು ÷ 365 (ಪ್ರತಿ ತಿಂಗಳು ರೂಪಾಯಿಗೆ ಪೂರ್ಣಾಂಕ)
+function fdCalc(f,asOf){
+  fixFd(f);asOf=asOf||todayStr();
+  const mat=num(f.term)>0?addMonths(f.start,num(f.term)):'';
+  let end=asOf;if(mat&&mat<end)end=mat;if(f.closed&&f.closed<end)end=f.closed;if(end<f.start)end=f.start;
+  const rows=[];let interest=0,days=0,cur=f.start;
+  while(cur<end){
+    const y=+cur.slice(0,4),m=+cur.slice(5,7);
+    const nf=m===12?(y+1)+'-01-01':y+'-'+String(m+1).padStart(2,'0')+'-01';
+    const se=nf<end?nf:end;
+    const d=Math.round((new Date(se)-new Date(cur))/86400000);
+    const rate=rateAt(f,cur),i=Math.round(num(f.amount)*rate/100*d/365);
+    rows.push({month:cur.slice(0,7),days:d,rate,interest:i});interest+=i;days+=d;cur=se;
+  }
+  return{mat,end,days,interest,total:num(f.amount)+interest,rows};
+}
+const histTxt=f=>fixFd(f).rates.map((x,i)=>num(x.rate)+'% '+(i?ymLabel(x.from.slice(0,7))+' ರಿಂದ':'(ಆರಂಭದಿಂದ)')).join(' → ');
+const monthsHtml=c=>`<details><summary>ತಿಂಗಳವಾರು ಬಡ್ಡಿ (${c.rows.length} ತಿಂಗಳು)</summary>`+(c.rows.length?c.rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:14px;padding:2px 0;border-top:1px solid #e3e8ef"><span>${ymLabel(r.month)}</span><span>${num(r.rate)}% · ${r.days} ದಿನ</span><b>₹${(Math.round(r.interest*100)/100)}</b></div>`).join(''):'<div>ಇನ್ನೂ ಬಡ್ಡಿ ಲೆಕ್ಕವಾಗಿಲ್ಲ</div>')+'</details>';
+
+$('fdBtn').onclick=()=>showFd();
+function showFd(){
+  DB.fds=DB.fds||[];DB.fds.forEach(fixFd);
+  const act=DB.fds.filter(f=>!f.closed);let tot=0,ti=0;act.forEach(f=>{tot+=num(f.amount);ti+=fdCalc(f).interest;});
+  const cm=todayStr().slice(0,7);
+  let h=`<h3>ಸ್ಥಿರ ಠೇವಣಿ (FD)</h3>
+  <label>ಹೊಸ FD ಗೆ ಡೀಫಾಲ್ಟ್ ವಾರ್ಷಿಕ ಬಡ್ಡಿ %</label>
+  <input id="fd_rate" type="number" step="0.01" min="0" value="${DB.fdRate}" style="width:110px">
+  <label>ಎಲ್ಲ ಚಾಲ್ತಿ FD ಗಳ ದರ ಬದಲಿಸಲು: ಈ ತಿಂಗಳಿಂದ</label>
+  <div style="display:flex;gap:8px;align-items:center"><input type="month" id="fd_from" value="${cm}" style="margin:0"><button class="alt" id="fd_apply">ಈ ದರ ಅನ್ವಯಿಸಿ</button></div>
+  <p style="font-size:13px;margin:6px 0">ಆಯ್ದ ತಿಂಗಳ 1ನೇ ತಾರೀಖಿನಿಂದ ಹೊಸ ದರ; ಹಿಂದಿನ ತಿಂಗಳುಗಳು ಹಳೆಯ ದರದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಒಂದೇ FD ಗೆ ಬದಲಿಸಲು ಆ FD ಯ "ದರ ಬದಲಿಸಿ" ಒತ್ತಿ.</p>
+  <p><b>ಚಾಲ್ತಿ FD: ${act.length} · ಒಟ್ಟು ₹${fmt(tot)} · ಇಂದಿನವರೆಗಿನ ಬಡ್ಡಿ ₹${fmt(ti)}</b></p>
+  <button id="fd_new">+ ಹೊಸ FD</button>`;
+  [...DB.fds].sort((a,b)=>b.start.localeCompare(a.start)).forEach(f=>{
+    const mem=DB.members.find(x=>String(x.no)===String(f.no)),c=fdCalc(f);
+    h+=`<div class="subc"><b>${esc(mem?mem.name:'ಸದಸ್ಯರು ಸಿಗಲಿಲ್ಲ')}</b> (ಸಂ. ${esc(f.no)}) ${f.closed?'<span style="color:#b3261e">— ಮುಕ್ತಾಯ '+dmy(f.closed)+'</span>':''}
+    <div class="fdg"><span>ಮೊತ್ತ: <b>₹${fmt(num(f.amount))}</b></span><span>ಈಗಿನ ದರ: <b>${fmt(rateAt(f,todayStr()))}%</b></span>
+    <span>ಆರಂಭ: ${dmy(f.start)}</span><span>${c.mat?'ಮುಕ್ತಾಯ: '+dmy(c.mat):'ಅವಧಿ ನಿಗದಿ ಇಲ್ಲ'}</span>
+    <span>ಬಡ್ಡಿ (${c.days} ದಿನ): <b>₹${fmt(c.interest)}</b></span><span>ಒಟ್ಟು: <b>₹${fmt(c.total)}</b></span></div>
+    <small>ದರ ಇತಿಹಾಸ: ${histTxt(f)}</small>${f.note?'<br><small>'+esc(f.note)+'</small>':''}${monthsHtml(c)}
+    <div class="fdr"><button data-fr="${esc(f.id)}">ದರ ಬದಲಿಸಿ</button><button class="alt" data-fe="${esc(f.id)}">ತಿದ್ದಿ</button>${f.closed?'':'<button class="alt" data-fc="'+esc(f.id)+'">ಮುಕ್ತಾಯ</button>'}<button class="red" data-fx="${esc(f.id)}">ಅಳಿಸಿ</button></div></div>`;
+  });
+  if(!DB.fds.length)h+='<p>ಇನ್ನೂ ಯಾವ FD ಯೂ ಇಲ್ಲ.</p>';
+  h+='<p style="font-size:13px">ಬದಲಾವಣೆಗಳು Sheet ಗೆ ಹೋಗಲು "Google Sheet ಗೆ ಕಳಿಸಿ" ಒತ್ತಿ. ಅಲ್ಲಿಂದ ಸದಸ್ಯರ ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ.</p><button id="fd_push">⬆ Google Sheet ಗೆ ಕಳಿಸಿ</button> <button class="alt" onclick="dlg.close()">ಮುಚ್ಚಿ</button>';
+  if(!dlg.open)dlg.showModal();$('dlgBody').innerHTML=h;
+  $('fd_rate').onchange=()=>{DB.fdRate=num($('fd_rate').value);save();};
+  $('fd_apply').onclick=()=>{
+    const r=num($('fd_rate').value),mm=$('fd_from').value;DB.fdRate=r;
+    if(!mm)return alert('ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ');
+    if(!act.length)return alert('ಚಾಲ್ತಿ FD ಇಲ್ಲ');
+    if(!confirm('ಎಲ್ಲ '+act.length+' ಚಾಲ್ತಿ FD ಗಳ ದರ '+ymLabel(mm)+' ರಿಂದ '+r+'% ಆಗುತ್ತದೆ. ಹಿಂದಿನ ತಿಂಗಳುಗಳು ಹಳೆಯ ದರದಲ್ಲೇ ಇರುತ್ತವೆ. ಮುಂದುವರಿಯಬೇಕೆ?'))return;
+    act.forEach(f=>addRateChange(f,mm,r));save();showFd();
+  };
+  $('fd_new').onclick=()=>fdForm();
+  $('fd_push').onclick=()=>{dlg.close();$('sheetPush').click();};
+}
+$('dlgBody').addEventListener('click',e=>{
+  const d=e.target.dataset,id=d.fe||d.fc||d.fx||d.fr;if(!id)return;
+  const f=(DB.fds||[]).find(x=>x.id===id);if(!f)return;
+  if(d.fe)return fdForm(f);
+  if(d.fr)return rateForm(f);
+  if(d.fc){const x=prompt('ಮುಕ್ತಾಯ ದಿನಾಂಕ (ವರ್ಷ-ತಿಂಗಳು-ದಿನ):',todayStr());if(x===null)return;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(x.trim()))return alert('ದಿನಾಂಕ 2026-12-31 ರೂಪದಲ್ಲಿ ಬರೆಯಿರಿ');
+    f.closed=x.trim();save();return showFd();}
+  if(d.fx&&confirm('ಈ FD ಅಳಿಸಬೇಕೆ?')){DB.fds=DB.fds.filter(x=>x.id!==id);save();showFd();}
+});
+function rateForm(f){
+  fixFd(f);const mem=DB.members.find(x=>String(x.no)===String(f.no));
+  $('dlgBody').innerHTML=`<h3>FD ದರ ಬದಲಿಸಿ</h3><p><b>${esc(mem?mem.name:f.no)}</b> · ₹${fmt(num(f.amount))} · ಆರಂಭ ${dmy(f.start)}</p>
+  <b>ದರ ಇತಿಹಾಸ</b>
+  ${f.rates.map((x,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #e3e8ef"><span>${i?ymLabel(x.from.slice(0,7))+' ರಿಂದ':'ಆರಂಭದಿಂದ'}: <b>${num(x.rate)}%</b></span>${i?`<button class="red" data-rd="${i}" style="padding:2px 8px">✕</button>`:''}</div>`).join('')}
+  <h4 style="margin:14px 0 4px">ಹೊಸ ದರ</h4>
+  ಹೊಸ ವಾರ್ಷಿಕ ಬಡ್ಡಿ %<input id="r_rate" type="number" step="0.01" min="0" value="${num(rateAt(f,todayStr()))}">
+  ಈ ತಿಂಗಳಿಂದ ಅನ್ವಯ (ತಿಂಗಳ 1ನೇ ತಾರೀಖಿನಿಂದ)<input id="r_from" type="month" value="${todayStr().slice(0,7)}">
+  <p style="font-size:13px">ಆರಂಭದ ತಿಂಗಳು ಅಥವಾ ಅದಕ್ಕಿಂತ ಹಿಂದಿನದನ್ನು ಆರಿಸಿದರೆ ಆರಂಭದ ದರವೇ ಬದಲಾಗುತ್ತದೆ.</p>
+  <div class="msg" id="r_msg"></div>
+  <button id="r_ok">ಉಳಿಸಿ</button> <button class="alt" id="r_back">ಹಿಂದಕ್ಕೆ</button>`;
+  $('r_back').onclick=showFd;
+  $('r_ok').onclick=()=>{const r=$('r_rate').value.trim(),mm=$('r_from').value;
+    if(r===''||num(r)<0)return $('r_msg').textContent='ದರ ಬರೆಯಿರಿ';if(!mm)return $('r_msg').textContent='ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ';
+    addRateChange(f,mm,num(r));save();rateForm(f);};
+  $('dlgBody').onclick=ev=>{const i=ev.target.dataset.rd;if(i===undefined)return;
+    if(confirm('ಈ ದರ ಬದಲಾವಣೆ ತೆಗೆಯಬೇಕೆ?')){f.rates.splice(+i,1);fixFd(f);f.rate=rateAt(f,todayStr());save();rateForm(f);}};
+}
+function fdForm(f){
+  const e=f||{no:'',amount:'',start:todayStr(),rate:DB.fdRate,term:'',note:''};
+  $('dlgBody').onclick=null;
+  $('dlgBody').innerHTML=`<h3>${f?'FD ತಿದ್ದಿ':'ಹೊಸ FD'}</h3>
+  ಸದಸ್ಯರ ಸಂಖ್ಯೆ<input id="f_no" list="f_dl" value="${esc(e.no)}" ${f?'readonly':''}>
+  <datalist id="f_dl">${DB.members.map(m=>`<option value="${esc(m.no)}">${esc(m.name)}</option>`).join('')}</datalist>
+  <div id="f_nm" style="font-weight:bold;min-height:20px"></div>
+  ಮೊತ್ತ (₹)<input id="f_amt" type="number" inputmode="decimal" value="${esc(e.amount)}">
+  ಆರಂಭ ದಿನಾಂಕ<input id="f_start" type="date" value="${esc(e.start)}">
+  ${f?'':`ವಾರ್ಷಿಕ ಬಡ್ಡಿ % (ಆರಂಭದ ದರ)<input id="f_rate" type="number" step="0.01" value="${esc(e.rate)}">`}
+  ಅವಧಿ (ತಿಂಗಳು, ಇಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ)<input id="f_term" type="number" value="${esc(e.term||'')}">
+  ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)<input id="f_note" value="${esc(e.note||'')}">
+  ${f?'<p style="font-size:13px">ದರ ಬದಲಿಸಲು FD ಯ "ದರ ಬದಲಿಸಿ" ಬಟನ್ ಬಳಸಿ.</p>':''}
+  <div class="msg" id="f_msg"></div>
+  <button id="f_ok">ಉಳಿಸಿ</button> <button class="alt" id="f_back">ಹಿಂದಕ್ಕೆ</button>`;
+  const nm=()=>{const m=DB.members.find(x=>String(x.no)===$('f_no').value.trim());$('f_nm').textContent=m?m.name:'';};
+  $('f_no').oninput=nm;nm();
+  $('f_back').onclick=showFd;
+  $('f_ok').onclick=()=>{
+    const no=$('f_no').value.trim(),amt=num($('f_amt').value),st=$('f_start').value;
+    if(!DB.members.some(x=>String(x.no)===no))return $('f_msg').textContent='ಈ ಸಂಖ್ಯೆಯ ಸದಸ್ಯರು ಇಲ್ಲ';
+    if(!(amt>0))return $('f_msg').textContent='ಮೊತ್ತ ಬರೆಯಿರಿ';
+    if(!st)return $('f_msg').textContent='ಆರಂಭ ದಿನಾಂಕ ಬೇಕು';
+    const o=f||{id:'F'+Date.now().toString(36),closed:''};
+    Object.assign(o,{no,amount:amt,start:st,term:num($('f_term').value),note:$('f_note').value.trim()});
+    if(!f){o.rate=num($('f_rate').value);o.rates=[{from:st,rate:o.rate}];DB.fds.push(o);}
+    fixFd(o);save();showFd();
+  };
+}
+
+initLogin();
+</script>
+
+<div id="instBar"><span id="instTxt">ಈ ಆ್ಯಪ್ ಅನ್ನು ಮೊಬೈಲ್‌ನ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ</span><span><button id="instBtn">ಇನ್‌ಸ್ಟಾಲ್</button><button class="x" id="instX" aria-label="ಮುಚ್ಚಿ">✕</button></span></div>
+<script>
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+(function(){
+  const bar=document.getElementById('instBar'),btn=document.getElementById('instBtn');
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone||sessionStorage.getItem('instX'))return;
+  let ev=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;bar.style.display='flex';});
+  btn.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;bar.style.display='none';};
+  document.getElementById('instX').onclick=()=>{bar.style.display='none';try{sessionStorage.setItem('instX','1')}catch(e){}};
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+    document.getElementById('instTxt').textContent='ಇನ್‌ಸ್ಟಾಲ್: Safari ನ Share ಬಟನ್ → "Add to Home Screen" ಒತ್ತಿ';
+    btn.style.display='none';bar.style.display='flex';
+  }
+})();
+</script>
+</body>
+</html>
